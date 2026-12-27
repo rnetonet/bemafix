@@ -1,0 +1,32 @@
+[package]
+name = "bemafix"
+version = "0.1.0"
+edition = "2024"
+description = "Diagnóstico e correção de filas e portas de impressoras Bematech no Windows"
+
+[dependencies]
+async-channel = "2.5"
+gpui = "0.3.0"
+gpui_platform = "0.3.0"
+windows = { version = "0.62", features = [
+    "Win32_Devices_Communication",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Printing",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Services",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-registry = "0.6"
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+lto = "thin"
+strip = true
